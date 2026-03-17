@@ -1,0 +1,6 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body { background-color: #050914; color: #F9FAFB; font-family: system-ui, -apple-system, sans-serif; }

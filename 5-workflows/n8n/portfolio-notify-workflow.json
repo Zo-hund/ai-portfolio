@@ -1,0 +1,47 @@
+{
+  "name": "Portfolio Deploy Notifier",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "deploy-notify",
+        "responseMode": "responseNode"
+      },
+      "name": "Deploy Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const { project, version, status } = $input.first().json.body;\nconst emoji = status === 'success' ? '✅' : '❌';\nconst message = `${emoji} *${project}* v${version} — ${status}\\nDeployed at ${new Date().toLocaleString()}`;\nreturn [{ json: { text: message } }];"
+      },
+      "name": "Format Notification",
+      "type": "n8n-nodes-base.code",
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "url": "={{ $env.DISCORD_WEBHOOK_URL }}",
+        "method": "POST",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [{ "name": "content", "value": "={{ $json.text }}" }]
+        }
+      },
+      "name": "Post to Discord",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [680, 300]
+    },
+    {
+      "parameters": { "respondWith": "json", "responseBody": "={ \"ack\": true }" },
+      "name": "Acknowledge",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "position": [900, 300]
+    }
+  ],
+  "connections": {
+    "Deploy Webhook": { "main": [[{ "node": "Format Notification" }]] },
+    "Format Notification": { "main": [[{ "node": "Post to Discord" }]] },
+    "Post to Discord": { "main": [[{ "node": "Acknowledge" }]] }
+  }
+}

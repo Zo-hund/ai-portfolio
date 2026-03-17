@@ -1,0 +1,9 @@
+**/.venv/
+**/node_modules/
+**/__pycache__/
+**/.env
+**/.next/
+**/dist/
+**/build/
+*.pyc
+chroma_db/

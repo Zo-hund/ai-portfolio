@@ -1,0 +1,63 @@
+{
+  "name": "Meeting Summary to Markdown",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": { "interval": [{ "triggerAtHour": 18 }] }
+      },
+      "name": "Daily 6pm Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "path": "={{ $env.MEETINGS_DIR || '/c/Users/Owner/meetings' }}",
+        "fileExtensions": "txt,md"
+      },
+      "name": "Read Meeting Files",
+      "type": "n8n-nodes-base.readBinaryFiles",
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "url": "http://localhost:8002/analyze",
+        "method": "POST",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [{ "name": "notes", "value": "={{ $json.data.toString() }}" }]
+        }
+      },
+      "name": "Analyze Meeting",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [680, 300]
+    },
+    {
+      "parameters": {
+        "url": "http://localhost:8002/export/markdown",
+        "method": "POST",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [{ "name": "summary", "value": "={{ $json }}" }]
+        }
+      },
+      "name": "Export as Markdown",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [900, 300]
+    },
+    {
+      "parameters": {
+        "fileName": "={{ '/c/Users/Owner/meeting-summaries/' + new Date().toISOString().split('T')[0] + '-summary.md' }}",
+        "dataPropertyName": "data"
+      },
+      "name": "Save Summary File",
+      "type": "n8n-nodes-base.writeBinaryFile",
+      "position": [1120, 300]
+    }
+  ],
+  "connections": {
+    "Daily 6pm Trigger": { "main": [[{ "node": "Read Meeting Files" }]] },
+    "Read Meeting Files": { "main": [[{ "node": "Analyze Meeting" }]] },
+    "Analyze Meeting": { "main": [[{ "node": "Export as Markdown" }]] },
+    "Export as Markdown": { "main": [[{ "node": "Save Summary File" }]] }
+  }
+}

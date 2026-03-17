@@ -1,0 +1,57 @@
+{
+  "name": "RAG Document Ingestion",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ingest",
+        "responseMode": "responseNode"
+      },
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body;\nif (!body.file_path) throw new Error('Missing file_path');\nreturn [{ json: { file_path: body.file_path, collection: body.collection || 'documents' } }];"
+      },
+      "name": "Validate Input",
+      "type": "n8n-nodes-base.code",
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "url": "http://localhost:8001/upload",
+        "method": "POST",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [{ "name": "file", "value": "={{ $json.file_path }}" }]
+        }
+      },
+      "name": "Upload to RAG Backend",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [680, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const result = $input.first().json;\nreturn [{ json: { success: true, doc_id: result.doc_id, chunks: result.chunk_count, pages: result.page_count } }];"
+      },
+      "name": "Format Response",
+      "type": "n8n-nodes-base.code",
+      "position": [900, 300]
+    },
+    {
+      "parameters": { "respondWith": "json", "responseBody": "={{ $json }}" },
+      "name": "Respond",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "position": [1120, 300]
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": { "main": [[{ "node": "Validate Input" }]] },
+    "Validate Input": { "main": [[{ "node": "Upload to RAG Backend" }]] },
+    "Upload to RAG Backend": { "main": [[{ "node": "Format Response" }]] },
+    "Format Response": { "main": [[{ "node": "Respond" }]] }
+  }
+}
