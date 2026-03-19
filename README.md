@@ -1,96 +1,131 @@
-# AI Portfolio Suite
+# 🚀 AI Portfolio Suite — Applied AI Engineering
 
-Production-ready AI tools demonstrating applied AI engineering — RAG, structured output, and prompt evaluation — built with FastAPI, React, and the Anthropic API.
+I build applied AI systems focused on real-world usability, reliability, and workflow automation.
 
-**Built by:** Zohund · Applied AI Engineer · Louisville, KY
+This portfolio showcases projects across:
+- **LLM applications** - Production-ready systems with OpenAI, Anthropic APIs
+- - **Retrieval-Augmented Generation (RAG)** - Document intelligence and semantic search
+  - - **AI workflow systems** - Automated intelligence that solves real problems
+    - - **Evaluation & optimization** - Measuring AI quality, not just output
+     
+      - ---
 
-## Projects
+      ## ⚙️ Recruiter Quick Look
 
-| # | Project | Description | Stack | Ports |
-|---|---------|-------------|-------|-------|
-| 1 | [Knowledge Assistant](./1-knowledge-assistant) | RAG document Q&A with source citations | FastAPI · ChromaDB · React | 8001 / 5173 |
-| 2 | [Meeting Intelligence](./2-meeting-intelligence) | Meeting notes → structured action items | FastAPI · Anthropic · React | 8002 / 5174 |
-| 3 | [Prompt Eval Dashboard](./3-prompt-eval-dashboard) | Compare prompts/models on cost, quality, latency | FastAPI · Recharts · React | 8003 / 5175 |
-| 4 | [Portfolio Website](./4-portfolio-website) | Next.js showcase site linking all projects | Next.js 15 | 3000 |
-| 5 | [Workflows](./5-workflows) | n8n automation + CLI scripts | n8n · Python | 5678 |
+      This portfolio highlights applied AI systems focused on:
+      - Retrieval-Augmented Generation (RAG)
+      - - LLM-powered workflow automation
+        - - AI evaluation and optimization
+          - - Product-minded system design
+           
+            - ### Featured Work
+            - - **[AI Knowledge Assistant](./1-knowledge-assistant)** - RAG document Q&A with source citations
+              - - **[Meeting Intelligence Agent](./2-meeting-intelligence)** - Meeting notes → structured action items
+                - - **[AI Evaluation Dashboard](./3-prompt-eval-dashboard)** - Compare prompts, models, quality, cost
+                  - - **[Portfolio Website](./4-portfolio-website)** - Full project showcase
+                    - - **[Workflows & Automation](./5-workflows)** - Production automation scripts
+                     
+                      - 📖 **[Full Project Case Studies →](./CASE_STUDIES.md)**
+                     
+                      - ---
 
-## Quick Start
+                      ## 🧠 What I Focus On
 
-```bash
-# Clone and set up API key
-git clone https://github.com/Zo-hund/ai-portfolio.git
-cd ai-portfolio
+                      Across these projects, the common thread is simple:
 
-# Each backend needs a .env with ANTHROPIC_API_KEY
-echo "ANTHROPIC_API_KEY=your_key_here" > 1-knowledge-assistant/backend/.env
-echo "ANTHROPIC_API_KEY=your_key_here" > 2-meeting-intelligence/backend/.env
-echo "ANTHROPIC_API_KEY=your_key_here" > 3-prompt-eval-dashboard/backend/.env
+                      **Build AI systems that work in the real world.**
 
-# Start backends (separate terminals)
-cd 1-knowledge-assistant/backend && python -m venv .venv && source .venv/Scripts/activate && pip install -r requirements.txt && uvicorn main:app --reload --port 8001
-cd 2-meeting-intelligence/backend && python -m venv .venv && source .venv/Scripts/activate && pip install -r requirements.txt && uvicorn main:app --reload --port 8002
-cd 3-prompt-eval-dashboard/backend && python -m venv .venv && source .venv/Scripts/activate && pip install -r requirements.txt && uvicorn main:app --reload --port 8003
+                      That means:
+                      - ✅ **Grounded outputs** - Answers backed by sources, not hallucinations
+                      - - ✅ **Useful workflows** - Automation that actually saves time
+                        - - ✅ **Measurable performance** - Eval frameworks, not just demos
+                          - - ✅ **Clear user value** - Systems people can trust under pressure
+                           
+                            - ---
 
-# Start frontends (separate terminals)
-cd 1-knowledge-assistant/frontend && npm install && npm run dev
-cd 2-meeting-intelligence/frontend && npm install && npm run dev
-cd 3-prompt-eval-dashboard/frontend && npm install && npm run dev
-```
+                            ## 🎯 Projects Overview
 
-## Agent System
+                            | # | Project | Description | Stack | Status |
+                            |---|---------|-------------|-------|--------|
+                            | 1 | [Knowledge Assistant](./1-knowledge-assistant) | RAG document Q&A with source citations | FastAPI · ChromaDB · React | Production |
+                            | 2 | [Meeting Intelligence](./2-meeting-intelligence) | Meeting notes → structured action items | FastAPI · Anthropic · React | Production |
+                            | 3 | [Eval Dashboard](./3-prompt-eval-dashboard) | Compare prompts/models on cost, quality, latency | FastAPI · Recharts · React | Production |
+                            | 4 | [Portfolio Website](./4-portfolio-website) | Full project showcase site | Next.js 15 | Production |
+                            | 5 | [Workflows](./5-workflows) | nRn automation + CLI scripts | nRn · Python | Production |
 
-The `agent/` directory contains an orchestrator that runs live demos against all three services and writes a markdown report.
+                            ---
 
-```bash
-# Run full demo (launches services, runs demos, saves + pushes report)
-python agent/run.py
+                            ## 🚀 Quick Start
 
-# Options
-python agent/run.py --no-launch   # services already running
-python agent/run.py --no-wait     # skip health check
-python agent/run.py --no-push     # skip git push of report
-```
+                            ```bash
+                            # Clone and set up API key
+                            git clone https://github.com/Zo-hund/ai-portfolio.git
+                            cd ai-portfolio
 
-Reports are saved to `agent/reports/` and auto-pushed to GitHub after each run.
+                            # Each backend needs a .env with ANTHROPIC_API_KEY
+                            echo "ANTHROPIC_API_KEY=your_key_here" > 1-knowledge-assistant/backend/.env
+                            echo "ANTHROPIC_API_KEY=your_key_here" > 2-meeting-intelligence/backend/.env
+                            echo "ANTHROPIC_API_KEY=your_key_here" > 3-prompt-eval-dashboard/backend/.env
+                            ```
 
-## GitHub Actions
+                            ### Start Backends (separate terminals)
+                            ```bash
+                            cd 1-knowledge-assistant/backend && python -m venv .venv && source ./venv/Scripts/activate && pip install -r requirements.txt && python main.py
 
-Every push triggers the prompt eval suite:
+                            cd 2-meeting-intelligence/backend && python -m venv .venv && source ./venv/Scripts/activate && pip install -r requirements.txt && python main.py
 
-```
-.github/workflows/eval.yml
-  → pip install requirements
-  → python scripts/ci_eval.py
-  → upload eval-results/*.json (30-day artifact)
-```
+                            cd 3-prompt-eval-dashboard/backend && python -m venv .venv && source ./venv/Scripts/activate && pip install -r requirements.txt && python main.py
+                            ```
 
-- **No API key:** runs in simulate mode (zero cost, deterministic)
-- **With API key:** runs live evals against real models
+                            ### Start Frontends (separate terminals)
+                            ```bash
+                            cd 1-knowledge-assistant/frontend && npm install && npm run dev
+                            cd 2-meeting-intelligence/frontend && npm install && npm run dev
+                            cd 3-prompt-eval-dashboard/frontend && npm install && npm run dev
+                            ```
 
-To enable live evals: add `ANTHROPIC_API_KEY` as a repository secret in **Settings → Secrets and variables → Actions**.
+                            ---
 
-## Repository Structure
+                            ## 📊 Agent System
 
-```
-ai-portfolio/
-├── 1-knowledge-assistant/     # RAG Q&A
-│   ├── backend/               # FastAPI + ChromaDB
-│   └── frontend/              # Vite + React
-├── 2-meeting-intelligence/    # Meeting notes → structured output
-│   ├── backend/               # FastAPI + two-turn prompt chain
-│   └── frontend/              # Vite + React
-├── 3-prompt-eval-dashboard/   # Prompt/model comparison
-│   ├── backend/               # FastAPI + eval_runner + simulator
-│   └── frontend/              # Vite + React + Recharts
-├── 4-portfolio-website/       # Next.js showcase
-├── 5-workflows/               # n8n + CLI scripts
-├── agent/                     # Orchestrator + demo runner
-│   ├── run.py                 # Entry point
-│   ├── orchestrator.py        # Claude agent loop
-│   ├── demo_runner.py         # Service launcher
-│   └── reports/               # Auto-generated demo reports
-├── scripts/
-│   └── ci_eval.py             # Standalone CI eval runner
-└── .github/workflows/
-    └── eval.yml               # GitHub Actions eval workflow
-```
+                            The `agent/` directory contains an orchestrator that runs live demos against all three services and writes a markdown report.
+
+                            ```bash
+                            # Run full demo (launches services, runs demos, saves report)
+                            python agent/run.py
+
+                            # Options
+                            python agent/run.py --no-launch   # Services already running
+                            python agent/run.py --no-wait     # Skip health check
+                            python agent/run.py --no-push     # Skip git push of report
+                            ```
+
+                            ---
+
+                            ## 📚 Key Learnings
+
+                            - **Retrieval quality > model size** — The best RAG system has solid chunking, embeddings, and reranking
+                            - - **Structured prompts improve consistency** — Template-based outputs beat freestyle generation
+                              - - **Evaluation is critical** — You can't improve what you don't measure
+                                - - **Workflow automation beats one-off scripts** — Systems thinking scales; hacks don't
+                                  - - **Production matters** — A system in production teaches you 10x more than a notebook
+                                   
+                                    - ---
+
+                                    ## 🔗 Connect
+
+                                    - **Portfolio:** [zohund.dev](https://zohund.dev)
+                                    - - **LinkedIn:** [linkedin.com/in/zohund](https://linkedin.com/in/zohund)
+                                      - - **GitHub:** [github.com/Zo-hund](https://github.com/Zo-hund)
+                                       
+                                        - ---
+
+                                        ## 🙌 Built By
+
+                                        **Zohund** — Applied AI Engineer · Louisville, KY
+
+                                        Focused on building AI systems that don't just generate outputs—they deliver measurable, real-world value.
+
+                                        ---
+
+                                        *Last updated: March 2026*
